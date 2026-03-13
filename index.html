@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>马哈希内观禅法 - 正念修行指南</title>
+    <style>
+        :root {
+            --primary-color: #2c7873;
+            --secondary-color: #6fb3b8;
+            --accent-color: #ff9a3c;
+            --light-color: #f8f9fa;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --border-radius: 10px;
+            --shadow: 0 5px 15px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 头部样式 */
+        .header {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .author {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 导航 */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+            background: white;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            background: var(--light-color);
+            border: 2px solid transparent;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--dark-color);
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover {
+            background: var(--secondary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        /* 内容区域 */
+        .content-section {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent-color);
+            font-weight: 400;
+        }
+
+        /* 禅修方法卡片 */
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .method-card {
+            background: var(--light-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            border-left: 5px solid var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .method-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .method-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .method-card .step-number {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        /* 正念练习 */
+        .mindfulness-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .mindfulness-list li {
+            padding: 20px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--secondary-color);
+            position: relative;
+            padding-left: 60px;
+        }
+
+        .mindfulness-list li::before {
+            content: '🧘';
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+        }
+
+        /* 常见问题 */
+        .faq-item {
+            margin-bottom: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            background: var(--light-color);
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--dark-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: #e9ecef;
+        }
+
+        .faq-question::after {
+            content: '▼';
+            transition: var(--transition);
+        }
+
+        .faq-question.active::after {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-answer.show {
+            padding: 20px;
+            max-height: 500px;
+        }
+
+        /* 引用部分 */
+        .quote-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            margin: 40px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-section::before {
+            content: '"';
+            position: absolute;
+            top: -30px;
+            left: 20px;
+            font-size: 8rem;
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+
+        .quote-text {
+            font-size: 1.5rem;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-author {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 练习计时器 */
+        .timer-section {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .timer-display {
+            font-size: 4rem;
+            font-weight: 300;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .timer-btn {
+            padding: 12px 25px;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .timer-btn:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            border-top: 1px solid #eee;
+            margin-top: 40px;
+            background: white;
+            border-radius: var(--border-radius);
+        }
+
+        .footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .tab-btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .content-section {
+                padding: 25px;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .timer-display {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* 高亮文本 */
+        .highlight {
+            background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+
+        /* 进度条 */
+        .progress-bar {
+            height: 5px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>马哈希内观禅法</h1>
+            <div class="subtitle">正念修行 · 智慧解脱 · 生活禅</div>
+            <div class="author">基于马哈希尊者《内观要义》</div>
+        </header>
+
+        <!-- 导航标签 -->
+        <div class="nav-tabs">
+            <button class="tab-btn active" data-tab="intro">禅法介绍</button>
+            <button class="tab-btn" data-tab="methods">禅修方法</button>
+            <button class="tab-btn" data-tab="mindfulness">生活正念</button>
+            <button class="tab-btn" data-tab="faq">常见问题</button>
+            <button class="tab-btn" data-tab="practice">实修指导</button>
+            <button class="tab-btn" data-tab="timer">禅修计时</button>
+        </div>
+
+        <!-- 禅法介绍 -->
+        <section id="intro" class="content-section active">
+            <h2 class="section-title">马哈希内观禅法简介</h2>
+            
+            <div class="method-grid">
+                <div class="method-card">
+                    <h3><span class="step-number">1</span> 禅法起源</h3>
+                    <p>马哈希·萨亚多（Mahasi Sayadaw，1904-1982）是缅甸著名的内观禅修大师，他将传统的毗婆舍那（内观）禅法系统化，形成了现代广泛传播的<span class="highlight">马哈希禅法</span>。</p>
+                </div>
+                
+                <div class="method-card">
+                    <h3><span class="step-number">2</span> 核心教导</h3>
+                    <p>强调<span class="highlight">四念处</span>的修行，通过观察身心的实相，培养正念，洞察无常、苦、无我的真理，最终达到解脱。</p>
+                </div>
+                
+                <div class="method-card">
+                    <h3><span class="step-number">3</span> 修行特色</h3>
+                    <p>以<span class="highlight">标记法（Noting）</span>为核心技巧，修行者持续标记观察对象，如"起、伏"（呼吸）、"走、走"（步伐）、"痛、痛"（疼痛）等。</p>
+                </div>
+            </div>
+
+            <div class="quote-section">
+                <div class="quote-text">
+                    "内观禅修不是要得到什么特殊境界，而是要如实观察身心现象的本来面目。"
+                </div>
+                <div class="quote-author">—— 马哈希尊者</div>
+            </div>
+        </section>
+
+        <!-- 禅修方法 -->
+        <section id="methods" class="content-section">
+            <h2 class="section-title">马哈希禅修方法</h2>
+            
+            <h3>一、基础坐禅方法</h3>
+            <div class="method-grid">
+                <div class="method-card">
+                    <h3><span class="step-number">1</span> 准备姿势</h3>
+                    <p>选择安静环境，舒适坐姿（单盘、双盘或椅子），脊柱正直但不僵硬，双手自然放置，闭上眼睛。</p>
+                </div>
+                
+                <div class="method-card">
+                    <h3><span class="step-number">2</span> 专注腹部</h3>
+                    <p>将注意力放在腹部，观察呼吸引起的起伏运动。吸气时腹部隆起，心中默念"起"；呼气时腹部收缩，默念"伏"。</p>
+                </div>
+                
+                <div class="method-card">
+                    <h3><span class="step-number">3</span> 持续标记</h3>
+                    <p>当注意力分散时，轻柔地将它带回腹部起伏。如果出现其他感受或念头，先标记它（如"想、想"），然后回到腹部。</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px;">二、行禅方法</h3>
+            <div class="method-grid">
+                <div class="method-card">
+                    <h3><span class="step-number">1</span> 慢步行禅</h3>
+                    <p>选择一条直路（约10-15步），缓慢行走，专注脚部的动作：抬脚时念"抬"，移动时念"移"，放下时念"放"。</p>
+                </div>
+                
+                <div class="method-card">
+                    <h3><span class="step-number">2</span> 分解动作</h3>
+                    <p>将每一步分解为多个阶段：意图抬脚、实际抬脚、移动、放下、接触地面、转移重量。每个阶段都清晰标记。</p>
+                </div>
+                
+                <div class="method-card">
+                    <h3><span class="step-number">3</span> 保持觉知</h3>
+                    <p>行走时保持身体的正直，眼睛自然下垂，专注于脚部的触感、移动的感觉，以及身体平衡的变化。</p>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 70%;"></div>
+            </div>
+            <p style="text-align: center; color: var(--primary-color);">建议：坐禅与行禅交替进行，每45分钟坐禅后，进行15分钟行禅。</p>
+        </section>
+
+        <!-- 生活正念 -->
+        <section id="mindfulness" class="content-section">
+            <h2 class="section-title">在生活中培育正念</h2>
+            
+            <p>马哈希禅法强调将正念融入日常生活，以下是具体的实践方法：</p>
+            
+            <ul class="mindfulness-list">
+                <li><strong>早晨醒来</strong>：醒来时立即觉知"醒、醒"，观察身体从睡眠到清醒的转变过程。</li>
+                <li><strong>日常活动</strong>：刷牙时标记"刷、刷"，洗脸时标记"洗、洗"，穿衣时标记"穿、穿"。</li>
+                <li><strong>饮食正念</strong>：吃饭时观察拿碗筷的动作、咀嚼的感觉、食物的味道、吞咽的过程，标记"拿、嚼、尝、吞"。</li>
+                <li><strong>工作学习</strong>：开始工作时标记"开始"，结束标记"结束"，保持对当前任务的觉知。</li>
+                <li><strong>情绪管理</strong>：当情绪生起时，不评判，只是观察并标记"生气、生气"或"高兴、高兴"。</li>
+                <li><strong>身体感受</strong>：随时觉知身体的感受，如痒、痛、冷、热，标记"痒、痛、冷、热"。</li>
+                <li><strong>念头观察</strong>：当念头出现时，不跟随，只是标记"想、想"，然后回到当下。</li>
+                <li><strong>睡前正念</strong>：躺下时观察身体接触床的感觉，标记"躺、躺"，逐渐放松入睡。</li>
+            </ul>
+
+            <div class="quote-section">
+                <div class="quote-text">
+                    "正念不是只有在坐垫上才练习，它应该贯穿于行住坐卧的一切活动中。"
+                </div>
+                <div class="quote-author">—— 马哈希禅法教导</div>
+            </div>
+
+            <h3 style="margin-top: 40px;">日常正念练习表</h3>
+            <div class="method-grid">
+                <div class="method-card">
+                    <h3>早晨（15分钟）</h3>
+                    <p>• 醒来：觉知"醒"<br>• 洗漱：标记每个动作<br>• 早餐：正念饮食<br>• 出门：觉知行走</p>
+                </div>
+                
+                <div class="method-card">
+                    <h3>白天（随时）</h3>
+                    <p>• 工作间隙：3分钟呼吸观察<br>• 情绪波动：标记情绪<br>• 身体不适：观察感受<br>• 念头纷飞：标记"想"</p>
+                </div>
+                
+                <div class="method-card">
+                    <h3>晚上（20分钟）</h3>
+                    <p>• 晚餐：正念进食<br>• 家务：觉知动作<br>• 洗漱：标记过程<br>• 睡前：身体扫描</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 常见问题 -->
+        <section id="faq" class="content-section">
+            <h2 class="section-title">常见问题解答</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">1. 标记时应该出声念还是心中默念？</div>
+                <div class="faq-answer">
+                    <p>建议在心中默念，不要出声。标记的目的是帮助保持觉知，而不是制造声音。标记要轻柔、自然，不要用力。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">2. 注意力总是分散怎么办？</div>
+                <div class="faq-answer">
+                    <p>注意力分散是正常的。当发现分散时，先标记"散乱、散乱"，然后轻柔地将注意力带回观察对象。不要责备自己，这是修行的一部分。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">3. 坐禅时腿痛怎么办？</div>
+                <div class="faq-answer">
+                    <p>将疼痛作为观察对象。标记"痛、痛"，观察疼痛的性质、位置、强度变化。如果疼痛难以忍受，可以调整姿势，但调整前要先标记"想动、想动"。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">4. 每天应该禅修多长时间？</div>
+                <div class="faq-answer">
+                    <p>初学者可以从每天20-30分钟开始，逐渐增加到45-60分钟。重要的是规律性，而不是单次时长。每天固定时间练习效果最好。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">5. 禅修中看到光或特殊景象怎么办？</div>
+                <div class="faq-answer">
+                    <p>这些都是禅修过程中的现象，不要执着。标记"见、见"或"光、光"，然后回到主要观察对象。不要追求特殊体验，如实观察才是关键。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">6. 如何知道自己的进步？</div>
+                <div class="faq-answer">
+                    <p>进步体现在：1) 更容易觉察当下 2) 情绪反应减弱 3) 专注力提高 4) 对身心现象的无常性有更深理解。不要急于求成，持续练习自然会有进步。</p>
+                </div>
+            </div>
+
+            <div class="quote-section">
+                <div class="quote-text">
+                    "问题不是障碍，而是修行的机会。每一个困难都是深入理解的入口。"
+                </div>
+                <div class="quote-author">—— 马哈希禅修指导</div>
+            </div>
+        </section>
+
+        <!-- 实修指导 -->
+        <section id="practice" class="content-section">
+            <h2 class="section-title">实修指导与进阶</h2>
+            
+            <h3>一、修行次第</h3>
+            <div class="method-grid">
+                <div class="method-card">
+                    <h3>初级阶段（1-3个月）</h3>
+                    <p>• 建立每日禅修习惯<br>• 掌握腹部起伏观察<br>• 学习基本标记法<br>• 培养初步的专注力</p>
+                </div>
+                
+                <div class="method-card">
+                    <h3>中级阶段（3-12个月）</h3>
+                    <p>• 扩展观察范围<br>• 深入四念处修行<br>• 处理禅修障碍<br>• 体验身心无常</p>
+                </div>
+                
+                <div class="method-card">
+                    <h3>高级阶段（1年以上）</h3>
+                    <p>• 持续精进修行<br>• 洞察三法印<br>• 培养智慧<br>• 融入日常生活</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px;">二、修行障碍与对治</h3>
+            <div class="method-grid">
+                <div class="method-card">
+                    <h3>五盖对治</h3>
+                    <p><strong>贪欲</strong>：标记"想要、想要"<br><strong>嗔恚</strong>：标记"生气、生气"<br><strong>昏沉</strong>：标记"困、困"<br><strong>掉举</strong>：标记"散乱、散乱"<br><strong>疑</strong>：标记"怀疑、怀疑"</p>
+                </div>
+                
+                <div class="method-card">
+                    <h3>七觉支培养</h3>
+                    <p>1. 念觉支：持续正念<br>2. 择法觉支：智慧选择<br>3. 精进觉支：持续努力<br>4. 喜觉支：法喜充满<br>5. 轻安觉支：身心轻安<br>6. 定觉支：心一境性<br>7. 舍觉支：平等舍心</p>
+                </div>
+                
+                <div class="method-card">
+                    <h3>修行提醒</h3>
+                    <p>• 不要期待快速成果<br>• 不要比较他人进度<br>• 不要执着特殊体验<br>• 信任修行过程<br>• 保持中道修行</p>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 85%;"></div>
+            </div>
+            <p style="text-align: center; color: var(--primary-color);">建议：定期参加禅修营，寻求有经验的老师指导。</p>
+        </section>
+
+        <!-- 禅修计时 -->
+        <section id="timer" class="content-section">
+            <h2 class="section-title">禅修计时器</h2>
+            
+            <div class="timer-section">
+                <h3>正念禅修计时</h3>
+                <div class="timer-display" id="timerDisplay">20:00</div>
+                
+                <div class="timer-controls">
+                    <button class="timer-btn" id="startBtn">开始禅修</button>
+                    <button class="timer-btn" id="pauseBtn">暂停</button>
+                    <button class="timer-btn" id="resetBtn">重置</button>
+                    <button class="timer-btn" id="shortBtn">短时(10分)</button>
+                    <button class="timer-btn" id="mediumBtn">中时(30分)</button>
+                    <button class="timer-btn" id="longBtn">长时(45分)</button>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <h4>禅修阶段提示：</h4>
+                    <p id="stageHint">准备阶段：调整姿势，放松身心</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px;">禅修进度记录</h3>
+            <div class="method-grid">
+                <div class="method-card">
+                    <h3>今日禅修</h3>
+                    <p id="todayStats">坐禅：0分钟<br>行禅：0分钟<br>生活正念：0次</p>
+                    <button class="timer-btn" style="margin-top: 10px; background: var(--primary-color);" id="recordBtn">记录本次</button>
+                </div>
+                
+                <div class="method-card">
+                    <h3>本周目标</h3>
+                    <p>每日坐禅：30分钟<br>每日行禅：15分钟<br>生活正念：10次/日</p>
+                    <div class="progress-bar" style="margin-top: 15px;">
+                        <div class="progress-fill" id="weekProgress" style="width: 30%;"></div>
+                    </div>
+                </div>
+                
+                <div class="method-card">
+                    <h3>修行提醒</h3>
+                    <p>• 保持规律练习<br>• 记录修行体验<br>• 定期自我反思<br>• 调整修行方法<br>• 保持耐心精进</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>马哈希内观禅法修行指南 | 基于《内观要义》整理</p>
+            <p>修行提示：禅修是实践的艺术，需要在日常生活中不断练习和体会。</p>
+            <p style="margin-top: 20px; font-size: 0.9rem;">
+                本页面内容综合了马哈希禅法的核心教导，建议结合原始经典和老师指导进行修行。<br>
+                修行路上，保持耐心、精进和正确的方法是最重要的。
+            </p>
+            <p style="margin-top: 15px;">
+                <a href="javascript:window.print()">打印本指南</a> | 
+                <a href="javascript:savePage()">保存为PDF</a> | 
+                <a href="mailto:?subject=马哈希禅法修行指南&body=分享给你：马哈希内观禅法修行指南">分享给朋友</a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // 标签切换功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 标签切换
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // 移除所有active类
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    contentSections.forEach(section => section.classList.remove('active'));
+                    
+                    // 添加active类
+                    this.classList.add('active');
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // FAQ展开/收起
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    const answer = this.nextElementSibling;
+                    answer.classList.toggle('show');
+                });
+            });
+            
+            // 禅修计时器
+            let timerInterval;
+            let timeLeft = 20 * 60; // 20分钟，单位：秒
+            let isRunning = false;
+            
+            const timerDisplay = document.getElementById('timerDisplay');
+            const startBtn = document.getElementById('startBtn');
+            const pauseBtn = document.getElementById('pauseBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const shortBtn = document.getElementById('shortBtn');
+            const mediumBtn = document.getElementById('mediumBtn');
+            const longBtn = document.getElementById('longBtn');
+            const stageHint = document.getElementById('stageHint');
+            const todayStats = document.getElementById('todayStats');
+            const weekProgress = document.getElementById('weekProgress');
+            const recordBtn = document.getElementById('recordBtn');
+            
+            let todaySitting = 0;
+            let todayWalking = 0;
+            let todayMindfulness = 0;
+            
+            function updateDisplay() {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                // 更新阶段提示
+                if (timeLeft > 15 * 60) {
+                    stageHint.textContent = "初始阶段：调整身心，专注呼吸";
+                } else if (timeLeft > 10 * 60) {
+                    stageHint.textContent = "深入阶段：保持觉知，观察感受";
+                } else if (timeLeft > 5 * 60) {
+                    stageHint.textContent = "稳定阶段：心一境性，智慧观察";
+                } else if (timeLeft > 0) {
+                    stageHint.textContent = "结束阶段：平稳收摄，回向功德";
+                } else {
+                    stageHint.textContent = "禅修结束：缓慢睁眼，保持正念";
+                }
+            }
+            
+            function startTimer() {
+                if (isRunning) return;
+                isRunning = true;
+                startBtn.textContent = "进行中...";
+                startBtn.disabled = true;
+                
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    updateDisplay();
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        isRunning = false;
+                        startBtn.textContent = "开始禅修";
+                        startBtn.disabled = false;
+                        alert("禅修时间到！请缓慢结束，保持正念。");
+                        todaySitting += 20; // 记录20分钟坐禅
+                        updateStats();
+                    }
+                }, 1000);
+            }
+            
+            function pauseTimer() {
+                clearInterval(timerInterval);
+                isRunning = false;
+                startBtn.textContent = "继续禅修";
+                startBtn.disabled = false;
+            }
+            
+            function resetTimer() {
+                clearInterval(timerInterval);
+                isRunning = false;
+                timeLeft = 20 * 60;
+                updateDisplay();
+                startBtn.textContent = "开始禅修";
+                startBtn.disabled = false;
+                stageHint.textContent = "准备阶段：调整姿势，放松身心";
+            }
+            
+            function setTimer(minutes) {
+                clearInterval(timerInterval);
+                isRunning = false;
+                timeLeft = minutes * 60;
+                updateDisplay();
+                startBtn.textContent = "开始禅修";
+                startBtn.disabled = false;
+            }
+            
+            function updateStats() {
+                todayStats.textContent = `坐禅：${todaySitting}分钟\n行禅：${todayWalking}分钟\n生活正念：${todayMindfulness}次`;
+                
+                // 更新周进度（模拟）
+                const totalMinutes = todaySitting + todayWalking;
+                const progress = Math.min((totalMinutes / 315) * 100, 100); // 315分钟 = 45分钟 × 7天
+                weekProgress.style.width = `${progress}%`;
+            }
+            
+            startBtn.addEventListener('click', startTimer);
+            pauseBtn.addEventListener('click', pauseTimer);
+            resetBtn.addEventListener('click', resetTimer);
+            shortBtn.addEventListener('click', () => setTimer(10));
+            mediumBtn.addEventListener('click', () => setTimer(30));
+            longBtn.addEventListener('click', () => setTimer(45));
+            
+            recordBtn.addEventListener('click', function() {
+                todaySitting += 20;
+                todayMindfulness += 5;
+                updateStats();
+                alert("已记录本次禅修：坐禅20分钟，生活正念5次");
+            });
+            
+            // 初始化
+            updateDisplay();
+            updateStats();
+            
+            // 页面保存功能
+            window.savePage = function() {
+                alert("保存为PDF功能需要浏览器支持。您可以：\n1. 按Ctrl+P选择'保存为PDF'\n2. 或使用浏览器的打印功能");
+            };
+            
+            // 滚动动画
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.is。</li>
+                <li><strong>工作学习</strong>：开始工作时标记"开始"，结束标记"结束"，保持对当前任务的觉知。</li>
+                <li><strong>情绪管理</strong>：当情绪生起时，不评判，只是观察并标记"生气、生气"或"高兴、高兴"。</li>
+                <li><strong>身体感受</strong>：随时觉知身体的感受，如痒、痛、冷、热，标记"痒、痛、冷、热"。</li>
+                <li><strong>念头观察</strong>：当念头出现时，不跟随，只是标记"想、想"，然后回到当下。</li>
+                <li><strong>睡前正念</strong>：躺下时观察身体接触床的感觉，标记"躺、躺"，逐渐放松入睡。</li>
+            </ul>
+
+            <div class="quote-section">
+                <div class="quote-text">
+                    "正念不是只有在坐垫上才练习，它应该贯穿于行住坐卧的一切活动中。"
+                </div>
+                <div class="quote-author">—— 马哈希禅法教导</div>
+            </div>
+
+            <h3 style="margin-top: 40px;">日常正念练习表</h3>
+            <div class="method-grid">
+                <div class="method-card">
+                    <h3>早晨（15分钟）</h3>
+                    <p>• 醒来：觉知"醒"<br>• 洗漱：标记每个动作<br>• 早餐：正念饮食<br>• 出门：觉知行走</p>
+                </div>
+                
+                <div class="method-card">
+                    <h3>白天（随时）</h3>
+                    <p>• 工作间隙：3分钟呼吸观察<br>• 情绪波动：标记情绪<br>• 身体不适：观察感受<br>• 念头纷飞：标记"想"</p>
+                </div>
+                
+                <div class="method-card">
+                    <h3>晚上（20分钟）</h3>
+                    <p>• 晚餐：正念进食<br>• 家务：觉知动作<br>• 洗漱：标记过程<br>• 睡前：身体扫描</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 常见问题 -->
+        <section id="faq" class="content-section">
+            <h2 class="section-title">常见问题解答</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">1. 标记时应该出声念还是心中默念？</div>
+                <div class="faq-answer">
+                    <p>建议在心中默念，不要出声。标记的目的是帮助保持觉知，而不是制造声音。标记要轻柔、自然，不要用力。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">2. 注意力总是分散怎么办？</div>
+                <div class="faq-answer">
+                    <p>注意力分散是正常的。当发现分散时，先标记"散乱、散乱"，然后轻柔地将注意力带回观察对象。不要责备自己，这是修行的一部分。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">3. 坐禅时腿痛怎么办？</div>
+                <div class="faq-answer">
+                    <p>将疼痛作为观察对象。标记"痛、痛"，观察疼痛的性质、位置、强度变化。如果疼痛难以忍受，可以调整姿势，但调整前要先标记"想动、想动"。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">4. 每天应该禅修多长时间？</div>
+                <div class="faq-answer">
+                    <p>初学者可以从每天20-30分钟开始，逐渐增加到45-60分钟。重要的是规律性，而不是单次时长。每天固定时间练习效果最好。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">5. 禅修中看到光或特殊景象怎么办？</div>
+                <div class="faq-answer">
+                    <p>这些都是禅修过程中的现象，不要执着。标记"见、见"或"光、光"，然后回到主要观察对象。不要追求特殊体验，如实观察才是关键。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">6. 如何知道自己的进步？</div>
+                <div class="faq-answer">
+                    <p>进步体现在：1) 更容易觉察当下 2) 情绪反应减弱 3) 专注力提高 4) 对身心现象的无常性有更深理解。不要急于求成，持续练习自然会有进步。</p>
+                </div>
+            </div>
+
+            <div class="quote-section">
+                <div class="quote-text">
+                    "问题不是障碍，而是修行的机会。每一个困难都是深入理解的入口。"
+                </div>
+                <div class="quote-author">—— 马哈希禅修指导</div>
+            </div>
+        </section>
+
+        <!-- 实修指导 -->
+        <section id="practice" class="content-section">
+            <h2 class="section-title">实修指导与进阶</h2>
+            
+            <h3>一、修行次第</h3>
+            <div class="method-grid">
+                <div class="method-card">
+                    <h3>初级阶段（1-3个月）</h3>
+                    <p>• 建立每日禅修习惯<br>• 掌握腹部起伏观察<br>• 学习基本标记法<br>• 培养初步的专注力</p>
+                </div>
+                
+                <div class="method-card">
+                    <h3>中级阶段（3-12个月）</h3>
+                    <p>• 扩展观察范围<br>• 深入四念处修行<br>• 处理禅修障碍<br>• 体验身心无常</p>
+                </div>
+                
+                <div class="method-card">
+                    <h3>高级阶段（1年以上）</h3>
+                    <p>• 持续精进修行<br>• 洞察三法印<br>• 培养智慧<br>• 融入日常生活</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px;">二、修行障碍与对治</h3>
+            <div class="method-grid">
+                <div class="method-card">
+                    <h3>五盖对治</h3>
+                    <p><strong>贪欲</strong>：标记"想要、想要"<br><strong>嗔恚</strong>：标记"生气、生气"<br><strong>昏沉</strong>：标记"困、困"<br><strong>掉举</strong>：标记"散乱、散乱"<br><strong>疑</strong>：标记"怀疑、怀疑"</p>
+                </div>
+                
+                <div class="method-card">
+                    <h3>七觉支培养</h3>
+                    <p>1. 念觉支：持续正念<br>2. 择法觉支：智慧选择<br>3. 精进觉支：持续努力<br>4. 喜觉支：法喜充满<br>5. 轻安觉支：身心轻安<br>6. 定觉支：心一境性<br>7. 舍觉支：平等舍心</p>
+                </div>
+                
+                <div class="method-card">
+                    <h3>修行提醒</h3>
+                    <p>• 不要期待快速成果<br>• 不要比较他人进度<br>• 不要执着特殊体验<br>• 信任修行过程<br>• 保持中道修行</p>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 85%;"></div>
+            </div>
+            <p style="text-align: center; color: var(--primary-color);">建议：定期参加禅修营，寻求有经验的老师指导。</p>
+        </section>
+
+        <!-- 禅修计时 -->
+        <section id="timer" class="content-section">
+            <h2 class="section-title">禅修计时器</h2>
+            
+            <div class="timer-section">
+                <h3>正念禅修计时</h3>
+                <div class="timer-display" id="timerDisplay">20:00</div>
+                
+                <div class="timer-controls">
+                    <button class="timer-btn" id="startBtn">开始禅修</button>
+                    <button class="timer-btn" id="pauseBtn">暂停</button>
+                    <button class="timer-btn" id="resetBtn">重置</button>
+                    <button class="timer-btn" id="shortBtn">短时(10分)</button>
+                    <button class="timer-btn" id="mediumBtn">中时(30分)</button>
+                    <button class="timer-btn" id="longBtn">长时(45分)</button>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <h4>禅修阶段提示：</h4>
+                    <p id="stageHint">准备阶段：调整姿势，放松身心</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px;">禅修进度记录</h3>
+            <div class="method-grid">
+                <div class="method-card">
+                    <h3>今日禅修</h3>
+                    <p id="todayStats">坐禅：0分钟<br>行禅：0分钟<br>生活正念：0次</p>
+                    <button class="timer-btn" style="margin-top: 10px; background: var(--primary-color);" id="recordBtn">记录本次</button>
+                </div>
+                
+                <div class="method-card">
+                    <h3>本周目标</h3>
+                    <p>每日坐禅：30分钟<br>每日行禅：15分钟<br>生活正念：10次/日</p>
+                    <div class="progress-bar" style="margin-top: 15px;">
+                        <div class="progress-fill" id="weekProgress" style="width: 30%;"></div>
+                    </div>
+                </div>
+                
+                <div class="method-card">
+                    <h3>修行提醒</h3>
+                    <p>• 保持规律练习<br>• 记录修行体验<br>• 定期自我反思<br>• 调整修行方法<br>• 保持耐心精进</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>马哈希内观禅法修行指南 | 基于《内观要义》整理</p>
+            <p>修行提示：禅修是实践的艺术，需要在日常生活中不断练习和体会。</p>
+            <p style="margin-top: 20px; font-size: 0.9rem;">
+                本页面内容综合了马哈希禅法的核心教导，建议结合原始经典和老师指导进行修行。<br>
+                修行路上，保持耐心、精进和正确的方法是最重要的。
+            </p>
+            <p style="margin-top: 15px;">
+                <a href="javascript:window.print()">打印本指南</a> | 
+                <a href="javascript:savePage()">保存为PDF</a> | 
+                <a href="mailto:?subject=马哈希禅法修行指南&body=分享给你：马哈希内观禅法修行指南">分享给朋友</a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // 标签切换功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 标签切换
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // 移除所有active类
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    contentSections.forEach(section => section.classList.remove('active'));
+                    
+                    // 添加active类
+                    this.classList.add('active');
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // FAQ展开/收起
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    const answer = this.nextElementSibling;
+                    answer.classList.toggle('show');
+                });
+            });
+            
+            // 禅修计时器
+            let timerInterval;
+            let timeLeft = 20 * 60; // 20分钟，单位：秒
+            let isRunning = false;
+            
+            const timerDisplay = document.getElementById('timerDisplay');
+            const startBtn = document.getElementById('startBtn');
+            const pauseBtn = document.getElementById('pauseBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const shortBtn = document.getElementById('shortBtn');
+            const mediumBtn = document.getElementById('mediumBtn');
+            const longBtn = document.getElementById('longBtn');
+            const stageHint = document.getElementById('stageHint');
+            const todayStats = document.getElementById('todayStats');
+            const weekProgress = document.getElementById('weekProgress');
+            const recordBtn = document.getElementById('recordBtn');
+            
+            let todaySitting = 0;
+            let todayWalking = 0;
+            let todayMindfulness = 0;
+            
+            function updateDisplay() {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                // 更新阶段提示
+                if (timeLeft > 15 * 60) {
+                    stageHint.textContent = "初始阶段：调整身心，专注呼吸";
+                } else if (timeLeft > 10 * 60) {
+                    stageHint.textContent = "深入阶段：保持觉知，观察感受";
+                } else if (timeLeft > 5 * 60) {
+                    stageHint.textContent = "稳定阶段：心一境性，智慧观察";
+                } else if (timeLeft > 0) {
+                    stageHint.textContent = "结束阶段：平稳收摄，回向功德";
+                } else {
+                    stageHint.textContent = "禅修结束：缓慢睁眼，保持正念";
+                }
+            }
+            
+            function startTimer() {
+                if (isRunning) return;
+                isRunning = true;
+                startBtn.textContent = "进行中...";
+                startBtn.disabled = true;
+                
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    updateDisplay();
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        isRunning = false;
+                        startBtn.textContent = "开始禅修";
+                        startBtn.disabled = false;
+                        alert("禅修时间到！请缓慢结束，保持正念。");
+                        todaySitting += 20; // 记录20分钟坐禅
+                        updateStats();
+                    }
+                }, 1000);
+            }
+            
+            function pauseTimer() {
+                clearInterval(timerInterval);
+                isRunning = false;
+                startBtn.textContent = "继续禅修";
+                startBtn.disabled = false;
+            }
+            
+            function resetTimer() {
+                clearInterval(timerInterval);
+                isRunning = false;
+                timeLeft = 20 * 60;
+                updateDisplay();
+                startBtn.textContent = "开始禅修";
+                startBtn.disabled = false;
+                stageHint.textContent = "准备阶段：调整姿势，放松身心";
+            }
+            
+            function setTimer(minutes) {
+                clearInterval(timerInterval);
+                isRunning = false;
+                timeLeft = minutes * 60;
+                updateDisplay();
+                startBtn.textContent = "开始禅修";
+                startBtn.disabled = false;
+            }
+            
+            function updateStats() {
+                todayStats.textContent = `坐禅：${todaySitting}分钟\n行禅：${todayWalking}分钟\n生活正念：${todayMindfulness}次`;
+                
+                // 更新周进度（模拟）
+                const totalMinutes = todaySitting + todayWalking;
+                const progress = Math.min((totalMinutes / 315) * 100, 100); // 315分钟 = 45分钟 × 7天
+                weekProgress.style.width = `${progress}%`;
+            }
+            
+            startBtn.addEventListener('click', startTimer);
+            pauseBtn.addEventListener('click', pauseTimer);
+            resetBtn.addEventListener('click', resetTimer);
+            shortBtn.addEventListener('click', () => setTimer(10));
+            mediumBtn.addEventListener('click', () => setTimer(30));
+            longBtn.addEventListener('click', () => setTimer(45));
+            
+            recordBtn.addEventListener('click', function() {
+                todaySitting += 20;
+                todayMindfulness += 5;
+                updateStats();
+                alert("已记录本次禅修：坐禅20分钟，生活正念5次");
+            });
+            
+            // 初始化
+            updateDisplay();
+            updateStats();
+            
+            // 页面保存功能
+            window.savePage = function() {
+                alert("保存为PDF功能需要浏览器支持。您可以：\n1. 按Ctrl+P选择'保存为PDF'\n2. 或使用浏览器的打印功能");
+            };
+            
+            // 滚动动画
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // 观察所有卡片
+            document.querySelectorAll('.method-card, .mindfulness-list li, .faq-item').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(el);
+            });
+
+            // 打印样式
+            const style = document.createElement('style');
+            style.textContent = `
+                @media print {
+                    .nav-tabs, .timer-controls, .footer a { display: none !important; }
+                    .content-section { display: block !important; opacity: 1 !important; }
+                    .header { break-inside: avoid; }
+                    .method-grid { break-inside: avoid; }
+                    body { background: white !important; }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+
+        // 页面加载完成提示
+        window.addEventListener('load', function() {
+            console.log('马哈希禅法修行指南已加载完成');
+            
+            // 显示欢迎提示
+            setTimeout(() => {
+                const welcomeMsg = document.createElement('div');
+                welcomeMsg.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: var(--primary-color);
+                    color: white;
+                    padding: 15px 20px;
+                    border-radius: var(--border-radius);
+                    box-shadow: var(--shadow);
+                    z-index: 1000;
+                    animation: slideIn 0.5s ease;
+                `;
+                welcomeMsg.textContent = '欢迎使用马哈希禅法修行指南';
+                document.body.appendChild(welcomeMsg);
+                
+                setTimeout(() => {
+                    welcomeMsg.style.animation = 'slideOut 0.5s ease';
+                    setTimeout(() => welcomeMsg.remove(), 500);
+                }, 3000);
+            }, 1000);
+        });
+
+        // 添加CSS动画
+        const animationStyle = document.createElement('style');
+        animationStyle.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(animationStyle);
+    </script>
+</body>
+</html>
